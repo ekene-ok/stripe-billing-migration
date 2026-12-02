@@ -1,0 +1,9 @@
+blocker,owner,customers,monthly_revenue_cad
+"Price below list, no discount on record",Harbourline,361,69454.0
+Address missing province or state,Harbourline,299,61444.0
+Card expires before first Stripe charge,Customer,271,62731.0
+Past due on old system,Wait,226,50887.0
+Bank debit needs a new mandate,Customer,188,34254.0
+Retired plan name,Harbourline,187,45972.0
+Missing or invalid billing email,Customer,137,30107.0
+Duplicate record,Harbourline,84,16370.0
