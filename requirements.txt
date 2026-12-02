@@ -1,0 +1,7 @@
+pandas
+numpy
+duckdb
+matplotlib
+stripe>=10
+flask
+pytest
