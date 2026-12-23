@@ -1,15 +1,15 @@
 # How do you move 4,200 paying customers to Stripe without a missed or double charge?
 
-**In one line:** about 65% of customers can move as they are. Fixing the rest first and moving in small weekly waves gets everyone across in 11 weeks, with every planned charge matching the old one to the cent.
+**In one line:** about 65% of customers can move as they are. Fix the rest first, move everyone in small weekly waves, and you're done in 11 weeks with every planned charge matching the old one to the cent.
 
-Harbourline is a made-up company that sells booking software to about 4,200 clinics, salons and studios in Canada and the US. It bills about $1.0M CAD a month through an old payment system. This project plans the move to Stripe the way an implementation team would: check the records, decide what to fix, plan the order, and prove nothing changes for the customer. The data is made up, with common billing problems planted at known rates. The integration code runs against Stripe's own test tools.
+Harbourline is a made-up company that sells booking software to about 4,200 clinics, salons and studios in Canada and the US. It bills about $1.0M CAD a month through an old payment system. This is how I'd plan the move to Stripe: check the records, decide what needs fixing, work out the order, and prove nothing changes for the customer. The data is made up, with common billing problems added in. The code runs against Stripe's own test tools.
 
 ## What I found
 
-- **Two in three customers are ready to move as they are.** Of the rest, 17% have record problems the company can fix. Another 13% must do something themselves, and 5% are behind on payments
-- **The biggest problem is hidden discounts.** 361 customers pay less than the price list, with no discount on record. Charging list price during the move would add $15.6K a month, but it would mix two changes and invite cancellations. They keep their price for a year
-- **Timing prevents double charges.** Each customer's first Stripe charge lands on their usual renewal date. Nobody moves within 5 days before a renewal, so no one pays twice or gets a free month
-- **Small waves limit the damage.** A 50-customer pilot goes first. After that, no wave moves more than 700 customers or 15% of revenue
+- **Two in three customers are ready to move now.** For the rest, 17% have record problems the company can fix, 13% have to do something themselves, and 5% are behind on payments
+- **The biggest problem is discounts nobody wrote down.** 361 customers pay less than the price list, with no discount on record. Charging them list price during the move would add $15.6K a month. But then you're making two changes at once, and some of them will cancel. I'd let them keep their price for a year
+- **Good timing means nobody pays twice.** Everyone's first Stripe charge lands on their usual renewal date. Nobody moves within 5 days before a renewal, so there are no double charges and no free months
+- **Small waves mean small problems.** A 50-customer pilot goes first. After that, no wave has more than 700 customers or 15% of revenue
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/01_readiness_dark.png">
@@ -27,13 +27,13 @@ Harbourline is a made-up company that sells booking software to about 4,200 clin
 
 ## What I'd do
 
-1. **Run the pilot on 1 February** with 50 ready customers whose renewals fall within two weeks. Go ahead only if their first charges work
-2. **Fix records and contact customers in parallel,** so both groups are ready by March
-3. **Treat billing as live after the last wave.** Watch first-charge failures and early cancellations for 90 days
+1. **Run the pilot on 1 February** with 50 ready customers who renew within two weeks. Only keep going if their first charges work
+2. **Fix records and contact customers at the same time,** so both groups are ready by March
+3. **Keep watching after the last wave.** Look at failed first charges and early cancellations for 90 days
 
 ## Why it matters
 
-Billing errors cost trust fast. One double charge across 4,000 customers fills the support queue for a week.
+People stop trusting you quickly when their bill is wrong. Charge 4,000 customers twice and support is busy for a week.
 
 ## Words used here
 
